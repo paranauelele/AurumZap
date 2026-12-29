@@ -1,0 +1,6 @@
+{
+  "name": "AurumZap",
+  "description": "Suite client-side de utilidades para WhatsApp com gerador de link wa.me, QR Code offline, formatador de mensagens e respostas rápidas no navegador.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

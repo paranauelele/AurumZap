@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #09090b;
+  --color-surface: #121216;
+  --color-gold: #d4af37;
+  --color-gold-bright: #f3c623;
+  --color-champagne: #e8d48b;
+  --color-gold-muted: #9e8126;
+}
+
+:root {
+  --bg-canvas: #09090b;
+  --surface-glass: rgba(18, 18, 22, 0.72);
+  --surface-glass-strong: rgba(20, 20, 25, 0.88);
+  --surface-input: rgba(9, 9, 11, 0.65);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(212, 175, 55, 0.24);
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent-gold: #d4af37;
+  --accent-gold-bright: #f3c623;
+  --accent-ink: #09090b;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(ellipse 68% 42% at 50% -10%, rgba(212, 175, 55, 0.13), transparent 70%),
+      radial-gradient(ellipse 40% 30% at 88% 18%, rgba(243, 198, 35, 0.06), transparent 65%),
+      radial-gradient(ellipse 45% 35% at 10% 82%, rgba(212, 175, 55, 0.05), transparent 70%);
+    background-attachment: fixed;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-gold-bright);
+    outline-offset: 2px;
+  }
+}
+
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-hairline);
+}
+
+.glass-panel-gold {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-gold);
+}
+
+.glass-input {
+  background: var(--surface-input);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-input:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.glass-input:focus {
+  border-color: rgba(212, 175, 55, 0.65);
+  background: rgba(12, 12, 15, 0.9);
+  outline: none;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f3c623 0%, #d4af37 55%, #b8911f 100%);
+  color: #09090b;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-gold:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--text-primary);
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.btn-ghost:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-ghost:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(120deg, #f8e59a 0%, #f3c623 48%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.4);
+}
+
+/* Respect safe area insets on mobile */
+.pb-safe {
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+/* WhatsApp authentic dark chat wallpaper pattern via CSS */
+.wa-chat-surface {
+  background-color: #0b141a;
+  background-image:
+    radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Soft diffused gold/amber halo behind centered tool areas */
+.gold-aura {
+  background:
+    radial-gradient(ellipse 52% 46% at 18% 42%, rgba(212, 175, 55, 0.14), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 84% 58%, rgba(243, 198, 35, 0.11), transparent 72%),
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(184, 145, 31, 0.09), transparent 75%);
+  filter: blur(48px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
